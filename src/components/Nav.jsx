@@ -1,7 +1,8 @@
 import { useState } from "react";
 
-export default function Nav({ scrolled }) {
+export default function Nav({ scrolled, language, onToggleLanguage }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const isArabic = language === "ar";
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
   const closeMenu = () => setMenuOpen(false);
@@ -34,7 +35,7 @@ export default function Nav({ scrolled }) {
       <button
         className={`hamburger${menuOpen ? " open" : ""}`}
         onClick={toggleMenu}
-        aria-label="Toggle navigation menu"
+        aria-label={isArabic ? "فتح أو إغلاق قائمة التنقل" : "Toggle navigation menu"}
         aria-expanded={menuOpen}
       >
         <span></span>
@@ -45,30 +46,44 @@ export default function Nav({ scrolled }) {
       <ul id="listNav" className={menuOpen ? "open" : ""} type="none">
         <li>
           <a href="#hero" onClick={(e) => scrollToSection(e, "hero")}>
-            Home
+            {isArabic ? "الرئيسية" : "Home"}
           </a>
         </li>
         <li>
-          <a href="#hero" onClick={(e) => scrollToSection(e, "skills")}>
-            Skills
+          <a href="#skills" onClick={(e) => scrollToSection(e, "skills")}>
+            {isArabic ? "المهارات" : "Skills"}
           </a>
         </li>
         <li>
           <a href="#about" onClick={(e) => scrollToSection(e, "about")}>
-            About
+            {isArabic ? "نبذة عني" : "About"}
           </a>
         </li>
         <li>
           <a href="#projects" onClick={(e) => scrollToSection(e, "projects")}>
-            Projects
+            {isArabic ? "المشاريع" : "Projects"}
+          </a>
+        </li>
+        <li>
+          <a href="#services" onClick={(e) => scrollToSection(e, "services")}>
+            {isArabic ? "خدماتي" : "Services"}
           </a>
         </li>
         <li>
           <a href="#contact" onClick={(e) => scrollToSection(e, "contact")}>
-            Contact
+            {isArabic ? "تواصل معي" : "Contact"}
           </a>
         </li>
       </ul>
+
+      <button
+        className="language-toggle"
+        type="button"
+        onClick={onToggleLanguage}
+        aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
+      >
+        {isArabic ? "English" : "عربي"}
+      </button>
     </nav>
   );
 }

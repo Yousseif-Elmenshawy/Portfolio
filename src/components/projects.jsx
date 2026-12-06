@@ -15,6 +15,8 @@ const PROJECTS = [
     title: "TCS WE App",
     description:
       "A modern analytics dashboard built with React, featuring real-time charts and a clean dark UI.",
+    descriptionAr:
+      "لوحة تحكم تحليلية حديثة مبنية بـ React، تعرض الرسوم البيانية بواجهة داكنة أنيقة.",
     image: imgOne,
     liveUrl: "https://tcs-we.firebaseapp.com/",
     codeUrl: "#",
@@ -24,6 +26,7 @@ const PROJECTS = [
     id: "project-2",
     title: "Book Oasis project",
     description:"A landing page for a Cafe and Book store",
+    descriptionAr: "صفحة هبوط لمقهى ومكتبة تجمع الكتب والقهوة في تجربة واحدة.",
     image: imgTwo,
     liveUrl: "https://book-oasis-22bc8.firebaseapp.com/",
     codeUrl: "https://github.com/Yousseif-Elmenshawy/Book-Oasis-Project",
@@ -33,6 +36,7 @@ const PROJECTS = [
     id: "project-3",
     title: "Nova X project",
     description:"A powerful landing page for tech company",
+    descriptionAr: "صفحة هبوط عصرية لشركة تقنية.",
     image: imgThree,
     liveUrl: "https://templates-491e7-36c37.firebaseapp.com/",
     codeUrl: "https://github.com/Yousseif-Elmenshawy/Templates/tree/main/Template%202",
@@ -42,6 +46,7 @@ const PROJECTS = [
     id: "project-4",
     title: "EduSpher",
     description: "Educational platform that you can learn Programming , Network & Cyperscirty , Telecommunication , IT , AI , Digital art",
+    descriptionAr: "منصة تعليمية لتعلم البرمجة والشبكات والأمن السيبراني والاتصالات والذكاء الاصطناعي والفنون الرقمية.",
     image: imgFour,
     liveUrl: "https://eduspher-699f6.web.app/",
     codeUrl: "https://github.com/Yousseif-Elmenshawy/EduSpher---WE-",
@@ -51,6 +56,7 @@ const PROJECTS = [
     id: "project-5",
     title: "Brutal",
     description: "E-commerce for sale Shoes brands like Adidas , Nike , Puma and Shoes for Kids",
+    descriptionAr: "متجر إلكتروني لبيع أحذية علامات تجارية مثل Adidas وNike وPuma وأحذية الأطفال.",
     image: imgFive,
     liveUrl: "https://e-commerce-gray-omega-60.vercel.app/",
     codeUrl: "https://github.com/Yousseif-Elmenshawy/E-commerc",
@@ -60,6 +66,7 @@ const PROJECTS = [
     id: "project-6",
     title: "We ATS English hup",
     description: "This is a Website for learning English and improving your skills in English language",
+    descriptionAr: "موقع لتعلم اللغة الإنجليزية وتطوير مهارات المستخدمين فيها.",
     image: imgSix,
     liveUrl: "https://weenglishhup.vercel.app/",
     codeUrl: "https://github.com/Yousseif-Elmenshawy/We-ATS-Portsaid-English-hup",
@@ -69,6 +76,8 @@ const PROJECTS = [
     id: "project-7",
     title: "Portfolio for Photographer",
     description: "This Portfolio for showcase Photographer project with CMS system",
+    titleAr: "معرض أعمال لمصور",
+    descriptionAr: "موقع لعرض أعمال مصور، مزود بنظام لإدارة المحتوى.",
     image: imgSeven,
     liveUrl: "https://portoflio-for-photoghrapher.vercel.app/",
     codeUrl: "#",
@@ -76,16 +85,21 @@ const PROJECTS = [
   },
 ];
 
-export default function Projects() {
+export default function Projects({ language }) {
   useScrollReveal();
+  const isArabic = language === "ar";
 
   return (
     <section className="projects" id="projects">
       <div className="projects-inner">
         {/* ── Heading ── */}
         <div data-reveal="up">
-          <h1 className="projects-title">Projects</h1>
-          <p className="projects-subtitle">Things I have built</p>
+          <h1 className="projects-title">
+            {isArabic ? "مشاريعي" : "Projects"}
+          </h1>
+          <p className="projects-subtitle">
+            {isArabic ? "أعمال قمت بتنفيذها" : "Things I have built"}
+          </p>
         </div>
 
         {/* ── Cards grid ── */}
@@ -113,7 +127,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Live Demo
+                    {isArabic ? "معاينة مباشرة" : "Live Demo"}
                   </Link>
                   <Link
                     to={project.codeUrl}
@@ -121,15 +135,19 @@ export default function Projects() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    View Code
+                    {isArabic ? "عرض الكود" : "View Code"}
                   </Link>
                 </div>
               </div>
 
               {/* Info */}
               <div className="project-card__body">
-                <h3 className="project-card__title">{project.title}</h3>
-                <p className="project-card__desc">{project.description}</p>
+                <h3 className="project-card__title">
+                  {isArabic ? project.titleAr || project.title : project.title}
+                </h3>
+                <p className="project-card__desc">
+                  {isArabic ? project.descriptionAr : project.description}
+                </p>
                 <div className="project-card__tags">
                   {project.tags.map((tag) => (
                     <span key={tag} className="project-card__tag">

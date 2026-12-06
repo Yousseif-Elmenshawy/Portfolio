@@ -1,5 +1,4 @@
 import "../App.scss";
-import { useEffect, useRef } from "react";
 import { FaHtml5, FaCss3Alt, FaReact, FaPython , FaSass , FaPhp , FaLaravel  } from "react-icons/fa";
 import { SiJavascript, SiMysql, SiBootstrap } from "react-icons/si";
 
@@ -7,104 +6,98 @@ const SKILLS = [
   {
     id: "html",
     name: "HTML",
-    progress: 90,
+    description: "Structure clear, accessible web pages.",
+    descriptionAr: "أستخدمه لبناء هيكل صفحات ويب واضحة وسهلة الوصول.",
     icon: <FaHtml5 />,
     color: "#e34c26",
   },
   {
     id: "css",
     name: "CSS",
-    progress: 85,
+    description: "Style pages and create responsive layouts.",
+    descriptionAr: "أستخدمه لتنسيق الصفحات وإنشاء تصميمات متجاوبة.",
     icon: <FaCss3Alt />,
     color: "#264de4",
   },
   {
     id: "javascript",
     name: "JavaScript",
-    progress: 80,
+    description: "Add interactivity and dynamic behavior to websites.",
+    descriptionAr: "أستخدمه لإضافة التفاعل والسلوك الديناميكي للمواقع.",
     icon: <SiJavascript />,
     color: "#f0db4f",
   },
   {
     id: "react",
     name: "React",
-    progress: 75,
+    description: "Build reusable components and interactive interfaces.",
+    descriptionAr: "أستخدمه لبناء مكونات قابلة لإعادة الاستخدام وواجهات تفاعلية.",
     icon: <FaReact />,
     color: "#61dafb",
   },
   {
     id: "sql",
     name: "SQL",
-    progress: 70,
+    description: "Query and manage data in relational databases.",
+    descriptionAr: "أستخدمه للاستعلام عن البيانات وإدارتها في قواعد البيانات.",
     icon: <SiMysql />,
     color: "#f29111",
   },
   {
     id: "bootstrap",
     name: "BootStrap",
-    progress: 65,
+    description: "Build responsive layouts with ready-made UI components.",
+    descriptionAr: "أستخدمه لبناء تصميمات متجاوبة بمكونات جاهزة.",
     icon: <SiBootstrap />,
     color: "#7952b3",
   },
   {
     id: "python",
     name: "Python",
-    progress: 90,
+    description: "Write scripts and develop general-purpose applications.",
+    descriptionAr: "أستخدمه لكتابة السكربتات وتطوير تطبيقات متعددة الاستخدامات.",
     icon: <FaPython />,
     color: "#006effff",
   },
   {
     id: "sass",
     name: "Sass",
-    progress: 80,
+    description: "Organize CSS with variables and reusable styles.",
+    descriptionAr: "أستخدمه لتنظيم CSS بالمتغيرات والأنماط القابلة لإعادة الاستخدام.",
     icon: <FaSass />,
     color: "rgb(250, 6, 189)"
   },
   {
     id: "php",
     name: "PHP",
-    progress: 70,
+    description: "Handle server-side logic and dynamic web content.",
+    descriptionAr: "أستخدمه لمعالجة المنطق الخلفي ومحتوى الويب الديناميكي.",
     icon: <FaPhp />,
     color: "rgb(201, 6, 250)"
   },
   {
     id: "laravel",
     name: "Laravel",
-    progress: 50,
+    description: "Structure PHP applications and build web APIs.",
+    descriptionAr: "أستخدمه لتنظيم تطبيقات PHP وبناء واجهات API.",
     icon: <FaLaravel />,
     color: "rgb(250, 6, 6)"
   }
 ];
 
-export default function Skills() {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          section.querySelectorAll(".progress-bar").forEach((bar) => {
-            bar.classList.add("animate");
-          });
-          observer.unobserve(section);
-        }
-      },
-      { threshold: 0.2 },
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+export default function Skills({ language }) {
+  const isArabic = language === "ar";
 
   return (
-    <section className="skills" id="skills" ref={sectionRef}>
+    <section className="skills" id="skills">
       <div className="container">
         <div id="text" data-reveal="up">
-          <h1>Skills</h1>
-          <p className="skills-subtitle">Technologies I work with</p>
+          <h1>{isArabic ? "مهاراتي" : "Skills"}</h1>
+          <p className="skills-subtitle">
+            {isArabic
+              ? "كيف أستخدم هذه التقنيات"
+              : "How I use these technologies"}
+          </p>
         </div>
         <br />
         <div id="container-skills">
@@ -116,20 +109,15 @@ export default function Skills() {
               data-reveal="up"
               data-reveal-delay={index * 100}
             >
-              <span className="skill-icon" style={{ color: skill.color }}>
-                {skill.icon}
-              </span>
-              <p>{skill.name}</p>
-              <div className="progress">
-                <div
-                  className="progress-bar"
-                  style={{
-                    "--target-width": skill.progress + "%",
-                    backgroundColor: skill.color,
-                  }}
-                ></div>
+              <div className="skill-heading">
+                <span className="skill-icon" style={{ color: skill.color }}>
+                  {skill.icon}
+                </span>
+                <p>{skill.name}</p>
               </div>
-              <span className="skill-percent">{skill.progress}%</span>
+              <span className="skill-description">
+                {isArabic ? skill.descriptionAr : skill.description}
+              </span>
             </div>
           ))}
         </div>

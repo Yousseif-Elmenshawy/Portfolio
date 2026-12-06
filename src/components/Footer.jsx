@@ -2,12 +2,15 @@
 import "../App.scss";
 import { FaFacebook, FaWhatsapp, FaLinkedin } from "react-icons/fa";
 
-export default function Footer() {
+export default function Footer({ language }) {
+  const isArabic = language === "ar";
+
   return (
     <footer className="footer" id="footer">
       <div className="footer-inner">
         <p className="footer-text">
-          © {new Date().getFullYear()} Yousseif Elshenawy. All rights reserved.
+          © {new Date().getFullYear()} Yousseif Elshenawy.{" "}
+          {isArabic ? "جميع الحقوق محفوظة." : "All rights reserved."}
         </p>
         <div className="footer-socials">
           <a
@@ -15,6 +18,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             className="social-icon"
+            aria-label={isArabic ? "فيسبوك" : "Facebook"}
           >
             <FaFacebook />
           </a>
@@ -23,6 +27,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             className="social-icon"
+            aria-label={isArabic ? "واتساب" : "WhatsApp"}
           >
             <FaWhatsapp />
           </a>
@@ -31,6 +36,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             className="social-icon"
+            aria-label={isArabic ? "لينكدإن" : "LinkedIn"}
           >
             <FaLinkedin />
           </a>

@@ -3,8 +3,9 @@ import "../App.scss";
 import { useState } from "react";
 import useScrollReveal from "../hooks/useScrollReveal";
 
-export default function Contact() {
+export default function Contact({ language }) {
   useScrollReveal();
+  const isArabic = language === "ar";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -15,13 +16,19 @@ export default function Contact() {
 
   const validate = () => {
     let tempErrors = {};
-    if (!formData.name) tempErrors.name = "Name is required.";
-    if (!formData.email) {
-      tempErrors.email = "Email is required.";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      tempErrors.email = "Email is invalid.";
+    if (!formData.name) {
+      tempErrors.name = isArabic ? "الاسم مطلوب." : "Name is required.";
     }
-    if (!formData.message) tempErrors.message = "Message is required.";
+    if (!formData.email) {
+      tempErrors.email = isArabic ? "البريد الإلكتروني مطلوب." : "Email is required.";
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      tempErrors.email = isArabic
+        ? "البريد الإلكتروني غير صالح."
+        : "Email is invalid.";
+    }
+    if (!formData.message) {
+      tempErrors.message = isArabic ? "الرسالة مطلوبة." : "Message is required.";
+    }
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
   };
@@ -29,8 +36,11 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      alert("Message sent successfully!");
-      setFormData({ name: "", email: "", message: "" });
+      const whatsappMessage = isArabic
+        ? `الاسم: ${formData.name}\nالبريد الإلكتروني: ${formData.email}\n\nالرسالة:\n${formData.message}`
+        : `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
+      const whatsappUrl = `https://wa.me/201550610833?text=${encodeURIComponent(whatsappMessage)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -38,8 +48,14 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="contact-inner">
         <div data-reveal="up">
-          <h1 className="contact-title">Contact Me</h1>
-          <p className="contact-subtitle">This form is not working , Contact me in Whatsapp</p>
+          <h1 className="contact-title">
+            {isArabic ? "تواصل معي" : "Contact Me"}
+          </h1>
+          <p className="contact-subtitle">
+            {isArabic
+              ? "أرسل لي رسالة مباشرة عبر واتساب."
+              : "Send me a message directly on WhatsApp."}
+          </p>
         </div>
 
         <form
@@ -51,7 +67,8 @@ export default function Contact() {
           <div className="form-group">
             <input
               type="text"
-              placeholder="Your Name"
+              placeholder={isArabic ? "اسمك" : "Your Name"}
+              aria-label={isArabic ? "اسمك" : "Your Name"}
               value={formData.name}
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
@@ -64,7 +81,8 @@ export default function Contact() {
           <div className="form-group">
             <input
               type="email"
-              placeholder="Your Email"
+              placeholder={isArabic ? "بريدك الإلكتروني" : "Your Email"}
+              aria-label={isArabic ? "بريدك الإلكتروني" : "Your Email"}
               value={formData.email}
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
@@ -76,7 +94,8 @@ export default function Contact() {
 
           <div className="form-group">
             <textarea
-              placeholder="Your Message"
+              placeholder={isArabic ? "رسالتك" : "Your Message"}
+              aria-label={isArabic ? "رسالتك" : "Your Message"}
               rows="5"
               value={formData.message}
               onChange={(e) =>
@@ -90,7 +109,7 @@ export default function Contact() {
           </div>
 
           <button type="submit" className="contact-btn">
-            Send Message
+            {isArabic ? "إرسال عبر واتساب" : "Send via WhatsApp"}
           </button>
         </form>
       </div>

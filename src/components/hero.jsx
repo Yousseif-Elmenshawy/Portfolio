@@ -1,6 +1,8 @@
 import imgs from "../imgs/WhatsApp Image 2025-11-07 at 14.33.30_6da9f0cc.jpg";
 
-export default function Hero() {
+export default function Hero({ language }) {
+  const isArabic = language === "ar";
+
   return (
     <section className="hero" id="hero">
       <div className="container">
@@ -9,9 +11,13 @@ export default function Hero() {
         </div>
         <div id="text" data-reveal="left">
           <h1>
-            Youssef <span>Elshenawy</span>
+            {isArabic ? (
+              <>يوسف <span>الشناوي</span></>
+            ) : (
+              <>Youssef <span>Elshenawy</span></>
+            )}
           </h1>
-          <p>Full-Stack Developer</p>
+          <p>{isArabic ? "مطور ويب متكامل" : "Full-Stack Developer"}</p>
           <br />
           <a
             href="#contact"
@@ -23,7 +29,7 @@ export default function Hero() {
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            Contact Me
+            {isArabic ? "تواصل معي" : "Contact Me"}
           </a>
         </div>
       </div>
